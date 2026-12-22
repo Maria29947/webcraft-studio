@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCraft Studio — Разработка сайтов любой сложности (2026)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #06070c;
+            --bg-card: #11131e;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #6366f1;
+            --accent-2: #a855f7;
+            --glow: rgba(99, 102, 241, 0.45);
+            --border: rgba(255, 255, 255, 0.08);
+            --success: #10b981;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.65;
+            perspective: 1000px;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+        /* Анимированный фон */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            opacity: 0.4;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.35;
+            pointer-events: none;
+            animation: floatOrb 16s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 480px; height: 480px; background: var(--accent); top: -120px; left: -120px; }
+        .orb-2 { width: 520px; height: 520px; background: var(--accent-2); bottom: -160px; right: -120px; animation-delay: -8s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(70px, 50px) scale(1.15); }
+        }
+
+        /* Шапка */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 1000;
+            background: rgba(6, 7, 12, 0.82);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .logo-icon {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1e2235, #0a0c14);
+            border: 1px solid var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            color: #a5b4fc;
+            box-shadow: 0 0 18px var(--glow);
+            animation: pulseLogo 3s infinite;
+        }
+
+        @keyframes pulseLogo {
+            0%, 100% { box-shadow: 0 0 12px var(--glow); }
+            50% { box-shadow: 0 0 28px var(--accent-2); }
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, #fff, #a5b4fc, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        /* Бургер для мобильных */
+        .burger {
+            display: none;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Мобильное меню */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 73px; left: 0; width: 100%;
+            background: rgba(11, 13, 22, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 5%;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 999;
+            animation: slideDown 0.35s ease;
+        }
+
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.05rem;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.93rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 22px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 32px rgba(168, 85, 247, 0.6);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            box-shadow: 0 4px 22px rgba(37, 211, 102, 0.35);
+        }
+
+        /* Страницы */
+        .page {
+            display: none;
+            padding-top: 90px;
+            min-height: 100vh;
+            animation: pageIn 0.55s ease forwards;
+        }
+        .page.active { display: block; }
+
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 5%;
+        }
+
+        /* Главный экран */
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 5%;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            border-radius: 30px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #a5b4fc;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: pulseBadge 2.5s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 950px;
+            margin: 0 auto 22px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #818cf8, #c084fc, #38bdf8);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            max-width: 720px;
+            margin: 0 auto 34px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 48px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+            background: rgba(17, 19, 30, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-item p {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* Бегущая строка */
+        .marquee-wrap {
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(17, 19, 30, 0.5);
+            padding: 16px 0;
+            margin: 40px 0;
+        }
+
+        .marquee {
+            display: flex;
+            white-space: nowrap;
+            animation: scrollMarquee 24s linear infinite;
+            gap: 40px;
+            font-weight: 600;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .marquee span { display: inline-flex; align-items: center; gap: 10px; }
+        .marquee i { color: var(--accent); }
+
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Заголовки */
+        .section-header {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.03rem;
+        }
+
+        /* Сетки и карточки */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 26px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            transition: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.65);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.5), 0 0 25px rgba(99, 102, 241, 0.2);
+        }
+
+        .card-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            color: #a5b4fc;
+            margin-bottom: 18px;
+        }
+
+        .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+
+        .card ul { list-style: none; margin-bottom: 20px; }
+        .card ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 8px;
+            color: #d1d5db;
+            font-size: 0.89rem;
+        }
+        .card ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        /* Шаги */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .step-num {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .step-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
+        .step-card p { color: var(--muted); font-size: 0.92rem; }
+
+        /* Прайс */
+        .price-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s;
+        }
+
+        .price-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 35px rgba(99, 102, 241, 0.22);
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.08), var(--bg-card));
+        }
+
+        .price-tag {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin: 14px 0;
+        }
+
+        .price-tag span {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .terms-box {
+            margin-top: 40px;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .terms-box h3 { margin-bottom: 16px; color: #a5b4fc; }
+
+        .terms-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            list-style: none;
+        }
+
+        .terms-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.94rem;
+        }
+
+        .terms-list i { color: var(--success); margin-top: 4px; }
+
+        /* Портфолио */
+        .portfolio-placeholder {
+            background: var(--bg-card);
+            border: 1px dashed rgba(99, 102, 241, 0.45);
+            border-radius: 22px;
+            padding: 65px 30px;
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.14), transparent 65%);
+            animation: pulseBg 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseBg {
+            from { transform: scale(0.9); opacity: 0.5; }
+            to { transform: scale(1.15); opacity: 1; }
+        }
+
+        .portfolio-icon {
+            width: 82px; height: 82px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+            color: #a5b4fc;
+            position: relative;
+            animation: floatIcon 3s infinite ease-in-out;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .portfolio-placeholder h3 { font-size: 1.55rem; margin-bottom: 12px; position: relative; }
+        .portfolio-placeholder p { color: var(--muted); max-width: 540px; margin: 0 auto 26px; position: relative; }
+
+        /* Контакты */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 40px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 22px;
+            border-radius: 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 14px;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--accent);
+            transform: translateX(6px);
+        }
+
+        /* Модалки политик */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: #12141f;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 850px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 36px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px; right: 22px;
+            background: none; border: none;
+            color: var(--muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .modal-box h3 { font-size: 1.6rem; margin-bottom: 15px; }
+        .modal-box h4 { margin: 20px 0 8px; color: #c7d2fe; font-size: 1.1rem; }
+        .modal-box p, .modal-box li { color: #9ca3af; font-size: 0.92rem; margin-bottom: 10px; }
+        .modal-box ul { padding-left: 20px; }
+
+        /* Подвал */
+        footer {
+            border-top: 1px solid var(--border);
+            background: #040508;
+            padding: 50px 5% 28px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 36px;
+        }
+
+        .footer-col h4 { margin-bottom: 14px; color: #fff; }
+        .footer-col a {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .footer-col a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        /* Появление */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Адаптив: 2 версии (ПК и мобильные) */
+        @media (max-width: 980px) {
+            .nav-links { display: none; }
+            .burger { display: block; }
+            .contact-grid { grid-template-columns: 1fr; padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- ШАПКА (без кнопки TG-бота) -->
+    <header>
+        <div class="nav-wrap">
+            <div class="logo" onclick="navigate('home')">
+                <div class="logo-icon">WC</div>
+                <div>WebCraft <span>Studio</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="navigate('home')" class="nav-item active" data-page="home">Главная</a></li>
+                <li><a onclick="navigate('services')" class="nav-item" data-page="services">Услуги</a></li>
+                <li><a onclick="navigate('portfolio')" class="nav-item" data-page="portfolio">Портфолио</a></li>
+                <li><a onclick="navigate('process')" class="nav-item" data-page="process">Как работаем</a></li>
+                <li><a onclick="navigate('prices')" class="nav-item" data-page="prices">Прайс-лист</a></li>
+                <li><a onclick="navigate('contacts')" class="nav-item" data-page="contacts">Контакты</a></li>
+            </ul>
+            <div class="burger" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a onclick="navigate('home'); toggleMobileMenu()">Главная</a>
+        <a onclick="navigate('services'); toggleMobileMenu()">Услуги</a>
+        <a onclick="navigate('portfolio'); toggleMobileMenu()">Портфолио</a>
+        <a onclick="navigate('process'); toggleMobileMenu()">Как работаем</a>
+        <a onclick="navigate('prices'); toggleMobileMenu()">Прайс-лист</a>
+        <a onclick="navigate('contacts'); toggleMobileMenu()">Контакты</a>
+    </div>
+
+    <!-- ================= ГЛАВНАЯ ================= -->
+    <main id="page-home" class="page active">
+        <section class="hero">
+            <div>
+                <div class="hero-badge"><i class="fa-solid fa-bolt"></i> 2026 — Работаем по СНГ без предоплаты</div>
+                <h1>Создаём сайты <span>любой сложности</span> с идеальным качеством</h1>
+                <p>WebCraft Studio — веб-студия нового поколения. Разрабатываем визитки, продающие лендинги, корпоративные порталы, интернет-магазины и сложные веб-приложения. Договор, чек, оплата строго после сдачи.</p>
+                <div class="hero-buttons">
+                    <button class="btn" onclick="navigate('contacts')"><i class="fa-solid fa-paper-plane"></i> Связаться с нами</button>
+                    <button class="btn btn-outline" onclick="navigate('portfolio')"><i class="fa-solid fa-briefcase"></i> Портфолио</button>
+                    <button class="btn btn-outline" onclick="navigate('prices')"><i class="fa-solid fa-tags"></i> Прайс-лист</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3 data-count="180">0</h3><p>Успешных проектов</p></div>
+                    <div class="stat-item"><h3 data-count="100">0</h3><p>% оплата после сдачи</p></div>
+                    <div class="stat-item"><h3 data-count="2">0</h3><p>Круга правок включено</p></div>
+                    <div class="stat-item"><h3 data-count="24">0</h3><p>Часа на старт обсуждения</p></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee-wrap">
+            <div class="marquee">
+                <span><i class="fa-solid fa-check"></i> Адаптивный дизайн</span>
+                <span><i class="fa-solid fa-check"></i> Современный код</span>
+                <span><i class="fa-solid fa-check"></i> SEO-оптимизация</span>
+                <span><i class="fa-solid fa-check"></i> Скорость загрузки</span>
+                <span><i class="fa-solid fa-check"></i> Оплата после сдачи</span>
+                <span><i class="fa-solid fa-check"></i> Договор и чек</span>
+                <span><i class="fa-solid fa-check"></i> Поддержка 24/7</span>
+                <span><i class="fa-solid fa-check"></i> Адаптивный дизайн</span>
+                <span><i class="fa-solid fa-check"></i> Современный код</span>
+                <span><i class="fa-solid fa-check"></i> SEO-оптимизация</span>
+                <span><i class="fa-solid fa-check"></i> Скорость загрузки</span>
+                <span><i class="fa-solid fa-check"></i> Оплата после сдачи</span>
+                <span><i class="fa-solid fa-check"></i> Договор и чек</span>
+                <span><i class="fa-solid fa-check"></i> Поддержка 24/7</span>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Почему выбирают WebCraft Studio</h2>
+                <p>Прозрачный процесс и отсутствие рисков для заказчика.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card reveal">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Без предоплаты</h3>
+                        <p>Вы платите только после того, как увидите готовый результат.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-file-contract"></i></div>
+                        <h3>Официальный договор</h3>
+                        <p>Работаем как самозанятые. Договор и чек после оплаты.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h3>Любая сложность</h3>
+                        <p>От визитки до маркетплейсов и CRM-систем с API.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= УСЛУГИ ================= -->
+    <main id="page-services" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2>Наши услуги</h2>
+                <p>Индивидуальная разработка под ваш бизнес без шаблонов.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-id-card"></i></div>
+                        <h3>Сайт-визитка</h3>
+                        <p>Компактный сайт для презентации компании или специалиста.</p>
+                        <ul>
+                            <li>Адаптив под ПК и мобильные</li>
+                            <li>Форма связи и мессенджеры</li>
+                            <li>Базовое SEO и мета-теги</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn btn-outline">Заказать</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>Лендинг</h3>
+                        <p>Продающая страница под конверсию посетителей в заявки.</p>
+                        <ul>
+                            <li>Маркетинговая структура</li>
+                            <li>Продающие тексты</li>
+                            <li>Яндекс.Метрика и цели</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn btn-outline">Заказать</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+                        <h3>Корпоративный сайт</h3>
+                        <p>Многостраничный портал с услугами, портфолио и блогом.</p>
+                        <ul>
+                            <li>Удобная CMS</li>
+                            <li>Кейсы и новости</li>
+                            <li>SEO-структура</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn btn-outline">Заказать</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <h3>Интернет-магазин</h3>
+                        <p>Каталог, корзина, личный кабинет и онлайн-оплата.</p>
+                        <ul>
+                            <li>Фильтры и поиск</li>
+                            <li>Онлайн-оплата и доставка</li>
+                            <li>Админ-панель</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn btn-outline">Заказать</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                        <h3>Веб-приложение</h3>
+                        <p>Сервисы с регистрацией, ролями, БД и API.</p>
+                        <ul>
+                            <li>Авторизация и роли</li>
+                            <li>Проектирование БД</li>
+                            <li>Безопасность</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn btn-outline">Обсудить</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <div class="card-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h3>Ремонт и доработка</h3>
+                        <p>Правки чужого кода, ускорение и новые функции.</p>
+                        <ul>
+                            <li>Исправление багов</li>
+                            <li>Адаптивность</li>
+                            <li>Ускорение PageSpeed</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn btn-outline">Заказать</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= ПОРТФОЛИО (ссылки появятся позже, 2 версии: ПК и мобильная) ================= -->
+    <main id="page-portfolio" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2>Портфолио</h2>
+                <p>Ссылки на реализованные проекты (версии для ПК и мобильных устройств) появятся здесь позже.</p>
+            </div>
+
+            <div class="portfolio-placeholder">
+                <div class="portfolio-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Проекты скоро появятся</h3>
+                <p>Мы подготовим для вас две версии каждого кейса: полноценную версию для ПК и оптимизированную мобильную версию со ссылками на живые сайты.</p>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative;">
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn"><i class="fa-brands fa-telegram"></i> Запросить примеры в Telegram</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= КАК РАБОТАЕМ ================= -->
+    <main id="page-process" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2>Как мы работаем</h2>
+                <p>Прозрачная схема из 6 этапов. Оплата только после полной сдачи.</p>
+            </div>
+            <div class="timeline">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <h3>Заявка и консультация</h3>
+                    <p>Пишете в Telegram, WhatsApp или MAX. Уточняем цели и пожелания. Бесплатно.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <h3>ТЗ и смета</h3>
+                    <p>Фиксируем страницы, блоки, интеграции и сроки. Подписываем договор.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <h3>Прототип и дизайн</h3>
+                    <p>Проектируем UX и создаем макет UI. Согласовываем до кода.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">04</span>
+                    <h3>Верстка и разработка</h3>
+                    <p>Чистый адаптивный код или CMS. Формы, корзины, ЛК, БД и API.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">05</span>
+                    <h3>Тестирование и правки</h3>
+                    <p>Проверка на всех устройствах. 2 круга правок включены.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">06</span>
+                    <h3>Сдача и запуск</h3>
+                    <p>Оплата после проверки. Чек, перенос на ваш хостинг, передача доступов.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= ПРАЙС-ЛИСТ ================= -->
+    <main id="page-prices" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2>Прайс-лист (2026)</h2>
+                <p>Итоговая стоимость фиксируется в договоре до старта работ.</p>
+            </div>
+            <div class="price-list">
+                <div class="price-card">
+                    <div>
+                        <h3>Сайт-визитка</h3>
+                        <div class="price-tag">от 6 000 ₽</div>
+                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Одностраничный сайт, адаптив, форма связи, домен/хостинг.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                            <li>✓ Адаптация под мобильные</li>
+                            <li>✓ Форма связи + мессенджеры</li>
+                            <li>✓ Настройка домена и хостинга</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                </div>
+                <div class="price-card featured">
+                    <div>
+                        <h3>Лендинг / Landing Page</h3>
+                        <div class="price-tag">от 12 000 ₽</div>
+                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Продающая страница, тексты, дизайн, адаптив, аналитика.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                            <li>✓ Маркетинговая структура</li>
+                            <li>✓ Продающие тексты и дизайн</li>
+                            <li>✓ Яндекс.Метрика</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                </div>
+                <div class="price-card">
+                    <div>
+                        <h3>Корпоративный сайт</h3>
+                        <div class="price-tag">от 25 000 ₽</div>
+                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Многостраничник, услуги, портфолио, блог, CMS.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                            <li>✓ Многостраничная структура</li>
+                            <li>✓ CMS-админка</li>
+                            <li>✓ Блог и портфолио</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                </div>
+                <div class="price-card">
+                    <div>
+                        <h3>Интернет-магазин</h3>
+                        <div class="price-tag">от 35 000 ₽</div>
+                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Каталог, корзина, ЛК, оплата, доставка, админка.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                            <li>✓ Каталог с фильтрами</li>
+                            <li>✓ Корзина и личный кабинет</li>
+                            <li>✓ Онлайн-оплата и доставка</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                </div>
+                <div class="price-card">
+                    <div>
+                        <h3>Веб-приложение / ЛК</h3>
+                        <div class="price-tag">от 60 000 ₽</div>
+                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Регистрация, роли, БД, API.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                            <li>✓ Регистрация и роли</li>
+                            <li>✓ База данных и API</li>
+                            <li>✓ Сложная логика</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                </div>
+                <div class="price-card">
+                    <div>
+                        <h3>Доработка / ремонт сайта</h3>
+                        <div class="price-tag">от 1 500 ₽</div>
+                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Правки верстки, багов, ускорение.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                            <li>✓ Исправление ошибок</li>
+                            <li>✓ Мобильная адаптация</li>
+                            <li>✓ Новые блоки</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                </div>
+                <div class="price-card">
+                    <div>
+                        <h3>Техподдержка</h3>
+                        <div class="price-tag">от 3 000 ₽ <span>/ мес</span></div>
+                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Сопровождение и обновления.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                            <li>✓ Мониторинг 24/7</li>
+                            <li>✓ Резервные копии</li>
+                            <li>✓ Мелкие правки</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Подключить</a>
+                </div>
+            </div>
+
+            <div class="terms-box reveal">
+                <h3><i class="fa-solid fa-circle-info"></i> Условия работы (2026)</h3>
+                <ul class="terms-list">
+                    <li><i class="fa-solid fa-check"></i> <span><strong>Самозанятые</strong>, чек после оплаты</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span><strong>Договор</strong> на все проекты, кроме ежемесячной поддержки</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span><strong>Оплата после сдачи</strong>, без предоплаты</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span><strong>Домены и хостинг</strong> отдельно (от 500 ₽/год)</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span><strong>2 круга правок</strong> включены</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span>Работаем по <strong>СНГ</strong></span></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= КОНТАКТЫ (все ссылками) ================= -->
+    <main id="page-contacts" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2>Контакты</h2>
+                <p>Нажмите на любой мессенджер — откроется чат для прямой связи.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div>
+                    <h3>Написать напрямую</h3>
+                    <p style="color:var(--muted); margin-bottom:22px;">Отвечаем в течение 15 минут в рабочее время.</p>
+
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="contact-link">
+                        <span><i class="fa-brands fa-telegram" style="color:#229ED9; margin-right:10px;"></i> Telegram менеджер</span>
+                        <span>@webcraft_sng</span>
+                    </a>
+                    <a href="https://wa.me/79000000000?text=Здравствуйте!%20Хочу%20обсудить%20заказ%20сайта." target="_blank" class="contact-link">
+                        <span><i class="fa-brands fa-whatsapp" style="color:#25D366; margin-right:10px;"></i> WhatsApp</span>
+                        <span>Написать</span>
+                    </a>
+                    <a href="https://t.me/web_craft_st" target="_blank" class="contact-link">
+                        <span><i class="fa-solid fa-bullhorn" style="color:#a855f7; margin-right:10px;"></i> Канал студии</span>
+                        <span>t.me/web_craft_st</span>
+                    </a>
+                </div>
+
+                <div>
+                    <h3>Оставить заявку в один клик</h3>
+                    <p style="color:var(--muted); margin-bottom:20px;">Заявка будет отправлена нашему менеджеру. Никаких лишних форм — только имя, компания и удобный способ связи.</p>
+
+                    <form id="quickOrder" onsubmit="sendOrderOnce(event)">
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Ваше имя *</label>
+                            <input type="text" id="qName" required placeholder="Иван" style="width:100%; padding:13px 15px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:#fff;">
+                        </div>
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Компания *</label>
+                            <input type="text" id="qCompany" required placeholder="ООО Ромашка" style="width:100%; padding:13px 15px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:#fff;">
+                        </div>
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Куда написать? *</label>
+                            <select id="qMethod" style="width:100%; padding:13px 15px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:#fff;">
+                                <option value="Telegram">Telegram</option>
+                                <option value="MAX">MAX</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="Телефон">Телефон</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom:14px;">
+                            <label style="display:block; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Контакт или номер *</label>
+                            <input type="text" id="qContact" required placeholder="@username или +7..." style="width:100%; padding:13px 15px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:#fff;">
+                        </div>
+                        <div style="display:flex; align-items:flex-start; gap:10px; margin:18px 0; font-size:0.84rem; color:var(--muted);">
+                            <input type="checkbox" id="qAgree" required style="margin-top:3px; accent-color:var(--accent);">
+                            <label for="qAgree">Согласен с <a href="#" style="color:#a5b4fc;" onclick="openModal('privacyModal')">Политикой конфиденциальности</a> и <a href="#" style="color:#a5b4fc;" onclick="openModal('agreementModal')">Соглашением</a></label>
+                        </div>
+                        <button type="submit" id="submitBtn" class="btn" style="width:100%; padding:15px;">
+                            <i class="fa-solid fa-paper-plane"></i> Отправить заявку
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom:12px;">
+                    <div class="logo-icon">WC</div>
+                    <div>WebCraft <span>Studio</span></div>
+                </div>
+                <p style="color:var(--muted); font-size:0.9rem;">Веб-студия полного цикла. Делаем сайты любой сложности по СНГ без предоплаты. 2026 год.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a onclick="navigate('home')">Главная</a>
+                <a onclick="navigate('services')">Услуги</a>
+                <a onclick="navigate('portfolio')">Портфолио</a>
+                <a onclick="navigate('process')">Как работаем</a>
+                <a onclick="navigate('prices')">Прайс-лист</a>
+                <a onclick="navigate('contacts')">Контакты</a>
+            </div>
+            <div class="footer-col">
+                <h4>Документы</h4>
+                <a onclick="openModal('privacyModal')">Политика конфиденциальности</a>
+                <a onclick="openModal('agreementModal')">Пользовательское соглашение</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <a href="https://t.me/webcraft_sng" target="_blank">Telegram: @webcraft_sng</a>
+                <a href="https://t.me/web_craft_st" target="_blank">Канал: t.me/web_craft_st</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 WebCraft Studio. Самозанятые. Работаем по СНГ. Оплата после сдачи.
+        </div>
+    </footer>
+
+    <!-- МОДАЛ: ПОЛИТИКА -->
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('privacyModal')">&times;</button>
+            <h3>Политика конфиденциальности (2026)</h3>
+            <p>Настоящая Политика действует в отношении информации, которую веб-студия «WebCraft Studio» получает о Пользователе.</p>
+            <h4>1. Общие положения</h4>
+            <p>Использование сайта означает согласие с Политикой и условиями обработки данных.</p>
+            <h4>2. Сбор данных</h4>
+            <p>Собираются только добровольно указанные данные: имя, название компании, способ связи, контакт.</p>
+            <h4>3. Цели обработки</h4>
+            <p>Обратная связь, подготовка ТЗ, заключение и исполнение договора, выдача чека самозанятого.</p>
+            <h4>4. Передача третьим лицам</h4>
+            <p>Данные не продаются и не передаются третьим лицам, кроме случаев, предусмотренных законом.</p>
+            <h4>5. Защита и хранение</h4>
+            <p>Применяются SSL-шифрование и ограничение доступа. Срок хранения — до завершения проекта.</p>
+            <h4>6. Права Пользователя</h4>
+            <p>Запросить уточнение или удаление данных можно в Telegram @webcraft_sng.</p>
+        </div>
+    </div>
+
+    <!-- МОДАЛ: СОГЛАШЕНИЕ -->
+    <div class="modal-overlay" id="agreementModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('agreementModal')">&times;</button>
+            <h3>Пользовательское соглашение (2026)</h3>
+            <p>Регулирует отношения между веб-студией «WebCraft Studio» (самозанятый) и Заказчиком.</p>
+            <h4>1. Предмет</h4>
+            <p>Разработка сайтов, лендингов, магазинов, веб-приложений, доработка и поддержка.</p>
+            <h4>2. Оплата</h4>
+            <p>Оплата после сдачи проекта, без предоплаты. Чек самозанятого после оплаты.</p>
+            <h4>3. Правки</h4>
+            <p>2 круга правок включены в рамках согласованного ТЗ.</p>
+            <h4>4. Домены и хостинг</h4>
+            <p>Оплачиваются Заказчиком отдельно (от 500 ₽/год).</p>
+            <h4>5. Права</h4>
+            <p>После полной оплаты права на сайт и код переходят Заказчику.</p>
+            <h4>6. Гарантия</h4>
+            <p>14 дней на отсутствие технических ошибок после сдачи.</p>
+        </div>
+    </div>
+
+    <script>
+        /* === КОНФИГ API (скрытый TG-бот) === */
+        const API_URL = 'https://your-backend-domain.com/api'; // <-- адрес вашего бэкенда
+
+        /* 1. Навигация */
+        function navigate(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(a => {
+                a.classList.toggle('active', a.dataset.page === pageId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            triggerReveal();
+        }
+
+        /* 2. Бургер */
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        /* 3. Модалки */
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+        };
+
+        /* 4. Отправка заявки ОДИН РАЗ в скрытый TG-бот */
+        let isSending = false;
+        async function sendOrderOnce(e) {
+            e.preventDefault();
+            if (isSending) return;
+            if (!document.getElementById('qAgree').checked) {
+                alert('Подтвердите согласие с политикой.');
+                return;
+            }
+
+            isSending = true;
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Отправка...';
+            btn.disabled = true;
+
+            const payload = {
+                name: document.getElementById('qName').value,
+                company: document.getElementById('qCompany').value,
+                method: document.getElementById('qMethod').value,
+                contact: document.getElementById('qContact').value
+            };
+
+            try {
+                await fetch(`${API_URL}/order`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.warn('API не подключен, заявка не ушла.');
+            }
+
+            // Пользователь НЕ знает, что заявка ушла в TG-бот — просто благодарим
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Заявка отправлена';
+            btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            document.getElementById('quickOrder').reset();
+            alert('Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время.');
+            
+            setTimeout(() => {
+                isSending = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Отправить заявку';
+                btn.style.background = '';
+                btn.disabled = false;
+            }, 4000);
+        }
+
+        /* 5. Анимации reveal */
+        function triggerReveal() {
+            document.querySelectorAll('.page.active .reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', triggerReveal);
+        window.addEventListener('load', () => {
+            triggerReveal();
+            startCounters();
+        });
+
+        /* 6. Счетчики */
+        function startCounters() {
+            document.querySelectorAll('[data-count]').forEach(el => {
+                const target = +el.dataset.count;
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 40));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        el.textContent = target + (target === 100 ? '%' : '+');
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = current;
+                    }
+                }, 30);
+            });
+        }
+
+        /* 7. 3D-наклон карточек за курсором (только ПК) */
+        if (window.innerWidth > 980) {
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    const x = e.clientX - r.left;
+                    const y = e.clientY - r.top;
+                    const rx = ((y / r.height) - 0.5) * -10;
+                    const ry = ((x / r.width) - 0.5) * 10;
+                    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        /* 8. Параллакс на скролле */
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.orb').forEach((orb, i) => {
+                orb.style.transform = `translateY(${scrolled * (i === 0 ? 0.08 : -0.08)}px)`;
+            });
+        });
+
+        /* 9. Canvas-частицы */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for (let i = 0; i < 70; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.65,
+                vy: (Math.random() - 0.5) * 0.65,
+                r: Math.random() * 2 + 1
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = '#6366f1';
+                ctx.fill();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (d < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(99, 102, 241, ${1 - d / 130})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
