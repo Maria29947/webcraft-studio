@@ -33,23 +33,19 @@
             font-family: 'Inter', sans-serif;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
             background: var(--bg);
             color: var(--text);
-            overflow-x: hidden;
             line-height: 1.65;
-            perspective: 1000px;
             -webkit-tap-highlight-color: transparent;
         }
 
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg); }
         ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
-
-        /* Классы устройств */
-        body.device-pc .mobile-only { display: none !important; }
-        body.device-mobile .pc-only { display: none !important; }
-        body.device-tablet .pc-only { display: none !important; }
 
         /* Фон */
         #bg-canvas {
@@ -59,6 +55,7 @@
             height: 100vh;
             z-index: -2;
             opacity: 0.4;
+            pointer-events: none;
         }
         body.device-mobile #bg-canvas { opacity: 0.2; }
 
@@ -71,20 +68,20 @@
             pointer-events: none;
             animation: floatOrb 16s infinite alternate ease-in-out;
         }
-        .orb-1 { width: 480px; height: 480px; background: var(--accent); top: -120px; left: -120px; }
-        .orb-2 { width: 520px; height: 520px; background: var(--accent-2); bottom: -160px; right: -120px; animation-delay: -8s; }
+        .orb-1 { width: 380px; height: 380px; background: var(--accent); top: -100px; left: -100px; }
+        .orb-2 { width: 420px; height: 420px; background: var(--accent-2); bottom: -140px; right: -100px; animation-delay: -8s; }
 
         @keyframes floatOrb {
             0% { transform: translate(0,0) scale(1); }
-            100% { transform: translate(70px, 50px) scale(1.15); }
+            100% { transform: translate(60px, 40px) scale(1.15); }
         }
 
         /* Шапка */
         header {
             position: fixed;
-            top: 0; width: 100%;
+            top: 0; left: 0; width: 100%;
             z-index: 1000;
-            background: rgba(6, 7, 12, 0.82);
+            background: rgba(6, 7, 12, 0.85);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
         }
@@ -92,7 +89,7 @@
         .nav-wrap {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 15px 5%;
+            padding: 14px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -101,26 +98,22 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             cursor: pointer;
             font-weight: 800;
-            font-size: 1.3rem;
+            font-size: 1.15rem;
+            white-space: nowrap;
         }
 
         .logo-icon {
-            width: 42px; height: 42px;
+            width: 38px; height: 38px;
             border-radius: 50%;
             background: radial-gradient(circle, #1e2235, #0a0c14);
             border: 1px solid var(--accent);
             display: flex; align-items: center; justify-content: center;
             color: #a5b4fc;
-            box-shadow: 0 0 18px var(--glow);
-            animation: pulseLogo 3s infinite;
-        }
-
-        @keyframes pulseLogo {
-            0%, 100% { box-shadow: 0 0 12px var(--glow); }
-            50% { box-shadow: 0 0 28px var(--accent-2); }
+            font-size: 0.9rem;
+            box-shadow: 0 0 16px var(--glow);
         }
 
         .logo span {
@@ -131,14 +124,14 @@
 
         .nav-links {
             display: flex;
-            gap: 22px;
+            gap: 20px;
             list-style: none;
         }
 
         .nav-links a {
             color: var(--muted);
             text-decoration: none;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 500;
             cursor: pointer;
             position: relative;
@@ -162,36 +155,30 @@
             font-size: 1.5rem;
             color: #fff;
             cursor: pointer;
-            padding: 8px;
+            padding: 6px;
         }
 
         .mobile-menu {
             display: none;
             position: fixed;
-            top: 73px; left: 0; width: 100%;
+            top: 66px; left: 0; width: 100%;
             background: rgba(11, 13, 22, 0.98);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
-            padding: 20px 5%;
+            padding: 16px;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
             z-index: 999;
-            animation: slideDown 0.35s ease;
         }
 
         .mobile-menu.open { display: flex; }
         .mobile-menu a {
             color: #fff;
             text-decoration: none;
-            font-size: 1.05rem;
-            padding: 10px 0;
+            font-size: 1rem;
+            padding: 8px 0;
             border-bottom: 1px solid var(--border);
             cursor: pointer;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-15px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Кнопки */
@@ -202,20 +189,21 @@
             gap: 8px;
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             color: #fff;
-            padding: 13px 25px;
+            padding: 12px 22px;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.93rem;
+            font-size: 0.92rem;
             border: none;
             cursor: pointer;
             text-decoration: none;
             transition: 0.3s;
-            box-shadow: 0 4px 22px rgba(99, 102, 241, 0.4);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+            text-align: center;
         }
 
         .btn:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 10px 32px rgba(168, 85, 247, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(168, 85, 247, 0.55);
         }
 
         .btn-outline {
@@ -229,63 +217,70 @@
             background: rgba(99, 102, 241, 0.12);
         }
 
+        /* Страницы */
         .page {
             display: none;
-            padding-top: 90px;
+            padding-top: 78px;
             min-height: 100vh;
-            animation: pageIn 0.55s ease forwards;
+            width: 100%;
+            overflow-x: hidden;
+            animation: pageIn 0.45s ease forwards;
         }
         .page.active { display: block; }
 
         @keyframes pageIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .container {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 60px 5%;
+            padding: 40px 16px;
+            width: 100%;
         }
 
         /* Главный экран */
         .hero {
-            min-height: 88vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 40px 5%;
-            position: relative;
+            padding: 36px 16px 30px;
+            width: 100%;
+            max-width: 100vw;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            width: 100%;
+            max-width: 950px;
+            margin: 0 auto;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 7px 18px;
+            padding: 6px 14px;
             border-radius: 30px;
             background: rgba(99, 102, 241, 0.15);
             border: 1px solid rgba(99, 102, 241, 0.4);
             color: #a5b4fc;
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            margin-bottom: 24px;
-            animation: pulseBadge 2.5s infinite;
-        }
-
-        @keyframes pulseBadge {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
-            50% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+            margin-bottom: 18px;
+            text-align: center;
         }
 
         .hero h1 {
-            font-size: clamp(2.3rem, 5vw, 4.2rem);
+            font-size: clamp(1.65rem, 4.8vw, 3.8rem);
             font-weight: 800;
-            line-height: 1.15;
-            max-width: 950px;
-            margin: 0 auto 22px;
-            letter-spacing: -1px;
+            line-height: 1.2;
+            margin: 0 auto 16px;
+            letter-spacing: -0.5px;
+            width: 100%;
+            word-wrap: break-word;
         }
 
         .hero h1 span {
@@ -300,62 +295,69 @@
 
         .hero p {
             color: var(--muted);
-            font-size: clamp(1rem, 1.5vw, 1.2rem);
-            max-width: 720px;
-            margin: 0 auto 34px;
+            font-size: clamp(0.92rem, 1.4vw, 1.15rem);
+            max-width: 680px;
+            margin: 0 auto 26px;
+            width: 100%;
         }
 
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 12px;
             justify-content: center;
-            margin-bottom: 48px;
+            margin-bottom: 32px;
         }
 
         .hero-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 18px;
-            max-width: 900px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            max-width: 820px;
             margin: 0 auto;
-            padding: 24px;
-            background: rgba(17, 19, 30, 0.7);
+            padding: 20px 14px;
+            background: rgba(17, 19, 30, 0.75);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            width: 100%;
         }
 
         .stat-item h3 {
-            font-size: 2rem;
+            font-size: 1.6rem;
             font-weight: 800;
             background: linear-gradient(90deg, #fff, #a5b4fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .stat-item p { font-size: 0.82rem; color: var(--muted); }
+        .stat-item p {
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin: 0;
+        }
 
+        /* Бегущая строка */
         .marquee-wrap {
             overflow: hidden;
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
             background: rgba(17, 19, 30, 0.5);
-            padding: 16px 0;
-            margin: 40px 0;
+            padding: 12px 0;
+            margin: 24px 0;
+            width: 100%;
         }
 
         .marquee {
             display: flex;
             white-space: nowrap;
             animation: scrollMarquee 24s linear infinite;
-            gap: 40px;
+            gap: 30px;
             font-weight: 600;
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 0.85rem;
         }
 
-        .marquee span { display: inline-flex; align-items: center; gap: 10px; }
+        .marquee span { display: inline-flex; align-items: center; gap: 8px; }
         .marquee i { color: var(--accent); }
 
         @keyframes scrollMarquee {
@@ -363,193 +365,222 @@
             100% { transform: translateX(-50%); }
         }
 
-        .section-header { text-align: center; margin-bottom: 52px; }
-        .section-header h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; margin-bottom: 14px; }
-        .section-header p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 1.03rem; }
+        /* Заголовки */
+        .section-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
 
+        .section-header h2 {
+            font-size: clamp(1.4rem, 3vw, 2.3rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* Сетки */
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 26px;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+            width: 100%;
         }
 
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 30px;
-            transition: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            border-radius: 16px;
+            padding: 24px;
+            transition: 0.3s;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
+            width: 100%;
             overflow: hidden;
-            will-change: transform;
         }
 
         .card:hover {
             border-color: rgba(99, 102, 241, 0.65);
-            box-shadow: 0 18px 40px rgba(0,0,0,0.5), 0 0 25px rgba(99, 102, 241, 0.2);
+            box-shadow: 0 14px 36px rgba(0,0,0,0.5);
         }
 
         .card-icon {
-            width: 56px; height: 56px;
-            border-radius: 14px;
+            width: 50px; height: 50px;
+            border-radius: 12px;
             background: rgba(99, 102, 241, 0.12);
             border: 1px solid rgba(99, 102, 241, 0.3);
             display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             color: #a5b4fc;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
-        .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-        .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
-        .card ul { list-style: none; margin-bottom: 20px; }
-        .card ul li { position: relative; padding-left: 24px; margin-bottom: 8px; color: #d1d5db; font-size: 0.89rem; }
+        .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+        .card ul { list-style: none; margin-bottom: 16px; }
+        .card ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 7px;
+            color: #d1d5db;
+            font-size: 0.85rem;
+        }
         .card ul li::before {
             content: '\f00c';
             font-family: 'Font Awesome 6 Free';
             font-weight: 900;
             position: absolute; left: 0;
             color: var(--accent);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
         }
 
+        /* Этапы */
         .timeline {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
         }
 
         .step-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 28px;
-            transition: 0.3s;
+            padding: 22px;
         }
 
-        .step-card:hover { border-color: var(--accent); transform: translateY(-5px); }
         .step-num {
-            font-size: 2.2rem; font-weight: 900;
+            font-size: 1.9rem; font-weight: 900;
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 8px; display: block;
+            margin-bottom: 6px; display: block;
         }
-        .step-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
-        .step-card p { color: var(--muted); font-size: 0.92rem; }
+        .step-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+        .step-card p { color: var(--muted); font-size: 0.88rem; }
 
+        /* Прайс */
         .price-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
         }
 
         .price-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 28px;
+            border-radius: 16px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: 0.3s;
         }
 
         .price-card.featured {
             border-color: var(--accent);
-            box-shadow: 0 0 35px rgba(99, 102, 241, 0.22);
             background: linear-gradient(180deg, rgba(99, 102, 241, 0.08), var(--bg-card));
         }
 
-        .price-tag { font-size: 1.9rem; font-weight: 800; margin: 14px 0; }
-        .price-tag span { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+        .price-tag { font-size: 1.65rem; font-weight: 800; margin: 10px 0; }
+        .price-tag span { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
 
         .terms-box {
-            margin-top: 40px;
+            margin-top: 28px;
             background: rgba(99, 102, 241, 0.08);
             border: 1px solid rgba(99, 102, 241, 0.35);
             border-radius: 16px;
-            padding: 30px;
+            padding: 22px;
         }
-        .terms-box h3 { margin-bottom: 16px; color: #a5b4fc; }
-        .terms-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; list-style: none; }
-        .terms-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.94rem; }
-        .terms-list i { color: var(--success); margin-top: 4px; }
+        .terms-box h3 { margin-bottom: 12px; color: #a5b4fc; font-size: 1.1rem; }
+        .terms-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+            list-style: none;
+        }
+        .terms-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; }
+        .terms-list i { color: var(--success); margin-top: 3px; }
 
+        /* Портфолио */
         .portfolio-placeholder {
             background: var(--bg-card);
             border: 1px dashed rgba(99, 102, 241, 0.45);
-            border-radius: 22px;
-            padding: 65px 30px;
+            border-radius: 18px;
+            padding: 40px 18px;
             text-align: center;
-            max-width: 760px;
+            max-width: 680px;
             margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .portfolio-placeholder::before {
-            content: '';
-            position: absolute; inset: -40%;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.14), transparent 65%);
-            animation: pulseBg 4s infinite alternate ease-in-out;
-        }
-
-        @keyframes pulseBg {
-            from { transform: scale(0.9); opacity: 0.5; }
-            to { transform: scale(1.15); opacity: 1; }
+            width: 100%;
         }
 
         .portfolio-icon {
-            width: 82px; height: 82px;
-            margin: 0 auto 20px;
+            width: 68px; height: 68px;
+            margin: 0 auto 16px;
             border-radius: 50%;
             background: rgba(99, 102, 241, 0.15);
             border: 1px solid rgba(99, 102, 241, 0.45);
             display: flex; align-items: center; justify-content: center;
-            font-size: 2rem; color: #a5b4fc;
-            position: relative;
-            animation: floatIcon 3s infinite ease-in-out;
+            font-size: 1.7rem; color: #a5b4fc;
         }
 
-        @keyframes floatIcon {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
+        .portfolio-placeholder h3 { font-size: 1.35rem; margin-bottom: 10px; }
+        .portfolio-placeholder p { color: var(--muted); max-width: 500px; margin: 0 auto 20px; font-size: 0.92rem; }
 
-        .portfolio-placeholder h3 { font-size: 1.55rem; margin-bottom: 12px; position: relative; }
-        .portfolio-placeholder p { color: var(--muted); max-width: 540px; margin: 0 auto 26px; position: relative; }
-
+        /* Контакты */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 36px;
+            gap: 24px;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 40px;
+            border-radius: 18px;
+            padding: 24px;
+            width: 100%;
         }
 
         .contact-link {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 16px 22px;
-            border-radius: 12px;
+            padding: 13px 16px;
+            border-radius: 10px;
             background: var(--bg);
             border: 1px solid var(--border);
             color: #fff;
             text-decoration: none;
             font-weight: 600;
-            margin-bottom: 14px;
-            transition: 0.3s;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            transition: 0.25s;
         }
 
-        .contact-link:hover { border-color: var(--accent); transform: translateX(6px); }
+        .contact-link:hover { border-color: var(--accent); }
 
+        .contact-form input,
+        .contact-form select {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        /* Модалки */
         .modal-overlay {
             position: fixed; inset: 0;
             background: rgba(0, 0, 0, 0.85);
@@ -558,84 +589,88 @@
             align-items: center;
             justify-content: center;
             z-index: 2000;
-            padding: 20px;
+            padding: 16px;
         }
         .modal-overlay.open { display: flex; }
         .modal-box {
             background: #12141f;
             border: 1px solid var(--border);
-            border-radius: 20px;
-            max-width: 850px; width: 100%;
+            border-radius: 18px;
+            max-width: 800px; width: 100%;
             max-height: 88vh;
             overflow-y: auto;
-            padding: 36px;
+            padding: 24px;
             position: relative;
         }
         .modal-close {
-            position: absolute; top: 18px; right: 22px;
+            position: absolute; top: 14px; right: 18px;
             background: none; border: none;
-            color: var(--muted); font-size: 1.6rem; cursor: pointer;
+            color: var(--muted); font-size: 1.5rem; cursor: pointer;
         }
-        .modal-box h3 { font-size: 1.6rem; margin-bottom: 15px; }
-        .modal-box h4 { margin: 20px 0 8px; color: #c7d2fe; font-size: 1.1rem; }
-        .modal-box p, .modal-box li { color: #9ca3af; font-size: 0.92rem; margin-bottom: 10px; }
-        .modal-box ul { padding-left: 20px; }
+        .modal-box h3 { font-size: 1.3rem; margin-bottom: 12px; padding-right: 24px; }
+        .modal-box h4 { margin: 16px 0 6px; color: #c7d2fe; font-size: 1rem; }
+        .modal-box p, .modal-box li { color: #9ca3af; font-size: 0.86rem; margin-bottom: 8px; }
+        .modal-box ul { padding-left: 18px; }
 
+        /* Подвал */
         footer {
             border-top: 1px solid var(--border);
             background: #040508;
-            padding: 50px 5% 28px;
-            margin-top: 60px;
+            padding: 34px 16px 24px;
+            margin-top: 40px;
         }
 
         .footer-grid {
             max-width: 1280px; margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 30px;
-            margin-bottom: 36px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 22px;
+            margin-bottom: 26px;
         }
-        .footer-col h4 { margin-bottom: 14px; color: #fff; }
+        .footer-col h4 { margin-bottom: 10px; color: #fff; font-size: 0.95rem; }
         .footer-col a {
             display: block; color: var(--muted);
-            text-decoration: none; margin-bottom: 8px;
-            font-size: 0.92rem; cursor: pointer; transition: 0.2s;
+            text-decoration: none; margin-bottom: 7px;
+            font-size: 0.86rem; cursor: pointer;
         }
         .footer-col a:hover { color: var(--accent); }
         .footer-bottom {
             max-width: 1280px; margin: 0 auto;
-            padding-top: 22px;
+            padding-top: 16px;
             border-top: 1px solid var(--border);
-            text-align: center; color: var(--muted); font-size: 0.85rem;
+            text-align: center; color: var(--muted); font-size: 0.78rem;
         }
 
-        .reveal { opacity: 0; transform: translateY(35px); transition: 0.75s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-        /* === АДАПТИВ ПО УСТРОЙСТВАМ === */
-        body.device-pc .container { padding: 70px 5%; }
-        body.device-tablet .container { padding: 50px 4%; }
-        body.device-tablet .contact-grid { grid-template-columns: 1fr; padding: 28px; }
-
-        body.device-mobile .container { padding: 40px 16px; }
-        body.device-mobile .hero { min-height: auto; padding: 100px 16px 40px; }
-        body.device-mobile .hero h1 { font-size: 2.1rem; }
-        body.device-mobile .grid-3 { grid-template-columns: 1fr; gap: 18px; }
-        body.device-mobile .timeline { grid-template-columns: 1fr; gap: 16px; }
-        body.device-mobile .price-list { grid-template-columns: 1fr; gap: 16px; }
-        body.device-mobile .contact-grid { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
+        /* ===== МОБИЛЬНАЯ ВЕРСИЯ (исправлена) ===== */
+        body.device-mobile .container { padding: 28px 14px; }
+        body.device-mobile .hero { padding: 28px 14px 24px; }
+        body.device-mobile .hero h1 { font-size: 1.7rem; }
+        body.device-mobile .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 16px 12px; }
+        body.device-mobile .grid-3 { grid-template-columns: 1fr; gap: 14px; }
+        body.device-mobile .timeline { grid-template-columns: 1fr; gap: 12px; }
+        body.device-mobile .price-list { grid-template-columns: 1fr; gap: 14px; }
+        body.device-mobile .contact-grid { grid-template-columns: 1fr; padding: 16px; gap: 20px; }
         body.device-mobile .hero-buttons .btn { width: 100%; }
-        body.device-mobile .card { padding: 22px; }
+        body.device-mobile .card { padding: 18px; }
         body.device-mobile .nav-links { display: none; }
         body.device-mobile .burger { display: block; }
-        body.device-mobile .marquee { font-size: 0.82rem; gap: 24px; }
+        body.device-mobile .marquee { font-size: 0.78rem; gap: 20px; }
 
-        body.device-mobile .card:hover,
-        body.device-tablet .card:hover { transform: none; }
-
-        @media (max-width: 980px) {
+        @media (max-width: 900px) {
             .nav-links { display: none; }
             .burger { display: block; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .hero-stats { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -677,7 +712,7 @@
     <!-- ГЛАВНАЯ -->
     <main id="page-home" class="page active">
         <section class="hero">
-            <div>
+            <div class="hero-inner">
                 <div class="hero-badge"><i class="fa-solid fa-bolt"></i> 2026 — Работаем по СНГ без предоплаты</div>
                 <h1>Создаём сайты <span>любой сложности</span> с идеальным качеством</h1>
                 <p>WebCraft Studio — веб-студия нового поколения. Разрабатываем визитки, продающие лендинги, корпоративные порталы, интернет-магазины и сложные веб-приложения. Договор, чек, оплата строго после сдачи.</p>
@@ -689,8 +724,8 @@
                 <div class="hero-stats">
                     <div class="stat-item"><h3 data-count="180">0</h3><p>Успешных проектов</p></div>
                     <div class="stat-item"><h3 data-count="100">0</h3><p>% оплата после сдачи</p></div>
-                    <div class="stat-item"><h3 data-count="2">0</h3><p>Круга правок включено</p></div>
-                    <div class="stat-item"><h3 data-count="24">0</h3><p>Часа на старт обсуждения</p></div>
+                    <div class="stat-item"><h3 data-count="2">0</h3><p>Круга правок</p></div>
+                    <div class="stat-item"><h3 data-count="24">0</h3><p>Часа на старт</p></div>
                 </div>
             </div>
         </section>
@@ -840,15 +875,13 @@
         <div class="container">
             <div class="section-header">
                 <h2>Портфолио</h2>
-                <p>Ссылки на реализованные проекты (версии для ПК и мобильных устройств) появятся здесь позже.</p>
+                <p>Ссылки на реализованные проекты (версии для ПК и мобильных) появятся позже.</p>
             </div>
             <div class="portfolio-placeholder">
                 <div class="portfolio-icon"><i class="fa-solid fa-laptop-code"></i></div>
                 <h3>Проекты скоро появятся</h3>
                 <p>Мы подготовим для вас две версии каждого кейса: полноценную версию для ПК и оптимизированную мобильную версию со ссылками на живые сайты.</p>
-                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative;">
-                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn"><i class="fa-brands fa-telegram"></i> Запросить примеры в Telegram</a>
-                </div>
+                <a href="https://t.me/webcraft_sng" target="_blank" class="btn"><i class="fa-brands fa-telegram"></i> Запросить примеры</a>
             </div>
         </div>
     </main>
@@ -907,92 +940,92 @@
                     <div>
                         <h3>Сайт-визитка</h3>
                         <div class="price-tag">от 6 000 ₽</div>
-                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Одностраничный сайт, адаптив, форма связи, домен/хостинг.</p>
-                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">Одностраничный сайт, адаптив, форма связи, домен/хостинг.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.84rem;">
                             <li>✓ Адаптация под мобильные</li>
                             <li>✓ Форма связи + мессенджеры</li>
                             <li>✓ Настройка домена и хостинга</li>
                         </ul>
                     </div>
-                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:16px;">Заказать</a>
                 </div>
                 <div class="price-card featured">
                     <div>
                         <h3>Лендинг / Landing Page</h3>
                         <div class="price-tag">от 12 000 ₽</div>
-                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Продающая страница, тексты, дизайн, адаптив, аналитика.</p>
-                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">Продающая страница, тексты, дизайн, адаптив, аналитика.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.84rem;">
                             <li>✓ Маркетинговая структура</li>
                             <li>✓ Продающие тексты и дизайн</li>
                             <li>✓ Яндекс.Метрика</li>
                         </ul>
                     </div>
-                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:16px;">Заказать</a>
                 </div>
                 <div class="price-card">
                     <div>
                         <h3>Корпоративный сайт</h3>
                         <div class="price-tag">от 25 000 ₽</div>
-                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Многостраничник, услуги, портфолио, блог, CMS.</p>
-                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">Многостраничник, услуги, портфолио, блог, CMS.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.84rem;">
                             <li>✓ Многостраничная структура</li>
                             <li>✓ CMS-админка</li>
                             <li>✓ Блог и портфолио</li>
                         </ul>
                     </div>
-                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:16px;">Заказать</a>
                 </div>
                 <div class="price-card">
                     <div>
                         <h3>Интернет-магазин</h3>
                         <div class="price-tag">от 35 000 ₽</div>
-                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Каталог, корзина, ЛК, оплата, доставка, админка.</p>
-                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">Каталог, корзина, ЛК, оплата, доставка, админка.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.84rem;">
                             <li>✓ Каталог с фильтрами</li>
                             <li>✓ Корзина и личный кабинет</li>
                             <li>✓ Онлайн-оплата и доставка</li>
                         </ul>
                     </div>
-                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:16px;">Заказать</a>
                 </div>
                 <div class="price-card">
                     <div>
                         <h3>Веб-приложение / ЛК</h3>
                         <div class="price-tag">от 60 000 ₽</div>
-                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Регистрация, роли, БД, API.</p>
-                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">Регистрация, роли, БД, API.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.84rem;">
                             <li>✓ Регистрация и роли</li>
                             <li>✓ База данных и API</li>
                             <li>✓ Сложная логика</li>
                         </ul>
                     </div>
-                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:16px;">Заказать</a>
                 </div>
                 <div class="price-card">
                     <div>
                         <h3>Доработка / ремонт сайта</h3>
                         <div class="price-tag">от 1 500 ₽</div>
-                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Правки верстки, багов, ускорение.</p>
-                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">Правки верстки, багов, ускорение.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.84rem;">
                             <li>✓ Исправление ошибок</li>
                             <li>✓ Мобильная адаптация</li>
                             <li>✓ Новые блоки</li>
                         </ul>
                     </div>
-                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Заказать</a>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:16px;">Заказать</a>
                 </div>
                 <div class="price-card">
                     <div>
                         <h3>Техподдержка</h3>
                         <div class="price-tag">от 3 000 ₽ <span>/ мес</span></div>
-                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Сопровождение и обновления.</p>
-                        <ul style="list-style:none; color:#d1d5db; font-size:0.88rem;">
+                        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">Сопровождение и обновления.</p>
+                        <ul style="list-style:none; color:#d1d5db; font-size:0.84rem;">
                             <li>✓ Мониторинг 24/7</li>
                             <li>✓ Резервные копии</li>
                             <li>✓ Мелкие правки</li>
                         </ul>
                     </div>
-                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:20px;">Подключить</a>
+                    <a href="https://t.me/webcraft_sng" target="_blank" class="btn" style="margin-top:16px;">Подключить</a>
                 </div>
             </div>
 
@@ -1019,51 +1052,50 @@
             </div>
             <div class="contact-grid">
                 <div>
-                    <h3>Написать напрямую</h3>
-                    <p style="color:var(--muted); margin-bottom:22px;">Отвечаем в течение 15 минут в рабочее время.</p>
+                    <h3 style="margin-bottom:12px;">Написать напрямую</h3>
+                    <p style="color:var(--muted); margin-bottom:16px; font-size:0.9rem;">Отвечаем в течение 15 минут в рабочее время.</p>
                     <a href="https://t.me/webcraft_sng" target="_blank" class="contact-link">
-                        <span><i class="fa-brands fa-telegram" style="color:#229ED9; margin-right:10px;"></i> Telegram менеджер</span>
+                        <span><i class="fa-brands fa-telegram" style="color:#229ED9; margin-right:8px;"></i> Telegram</span>
                         <span>@webcraft_sng</span>
                     </a>
                     <a href="https://wa.me/79000000000?text=Здравствуйте!%20Хочу%20обсудить%20заказ%20сайта." target="_blank" class="contact-link">
-                        <span><i class="fa-brands fa-whatsapp" style="color:#25D366; margin-right:10px;"></i> WhatsApp</span>
+                        <span><i class="fa-brands fa-whatsapp" style="color:#25D366; margin-right:8px;"></i> WhatsApp</span>
                         <span>Написать</span>
                     </a>
                     <a href="https://t.me/web_craft_st" target="_blank" class="contact-link">
-                        <span><i class="fa-solid fa-bullhorn" style="color:#a855f7; margin-right:10px;"></i> Канал студии</span>
+                        <span><i class="fa-solid fa-bullhorn" style="color:#a855f7; margin-right:8px;"></i> Канал студии</span>
                         <span>t.me/web_craft_st</span>
                     </a>
                 </div>
                 <div>
-                    <h3>Оставить заявку в один клик</h3>
-                    <p style="color:var(--muted); margin-bottom:20px;">Заявка будет отправлена нашему менеджеру.</p>
-                    <form id="quickOrder" onsubmit="sendOrderOnce(event)">
-                        <div style="margin-bottom:14px;">
-                            <label style="display:block; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Ваше имя *</label>
-                            <input type="text" id="qName" required placeholder="Иван" style="width:100%; padding:13px 15px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:#fff;">
+                    <h3 style="margin-bottom:12px;">Заявка в один клик</h3>
+                    <form id="quickOrder" class="contact-form" onsubmit="sendOrderOnce(event)">
+                        <div style="margin-bottom:12px;">
+                            <label>Ваше имя *</label>
+                            <input type="text" id="qName" required placeholder="Иван">
                         </div>
-                        <div style="margin-bottom:14px;">
-                            <label style="display:block; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Компания *</label>
-                            <input type="text" id="qCompany" required placeholder="ООО Ромашка" style="width:100%; padding:13px 15px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:#fff;">
+                        <div style="margin-bottom:12px;">
+                            <label>Компания *</label>
+                            <input type="text" id="qCompany" required placeholder="ООО Ромашка">
                         </div>
-                        <div style="margin-bottom:14px;">
-                            <label style="display:block; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Куда написать? *</label>
-                            <select id="qMethod" style="width:100%; padding:13px 15px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:#fff;">
+                        <div style="margin-bottom:12px;">
+                            <label>Куда написать? *</label>
+                            <select id="qMethod">
                                 <option value="Telegram">Telegram</option>
                                 <option value="MAX">MAX</option>
                                 <option value="WhatsApp">WhatsApp</option>
                                 <option value="Телефон">Телефон</option>
                             </select>
                         </div>
-                        <div style="margin-bottom:14px;">
-                            <label style="display:block; font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Контакт или номер *</label>
-                            <input type="text" id="qContact" required placeholder="@username или +7..." style="width:100%; padding:13px 15px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:#fff;">
+                        <div style="margin-bottom:12px;">
+                            <label>Контакт или номер *</label>
+                            <input type="text" id="qContact" required placeholder="@username или +7...">
                         </div>
-                        <div style="display:flex; align-items:flex-start; gap:10px; margin:18px 0; font-size:0.84rem; color:var(--muted);">
+                        <div style="display:flex; align-items:flex-start; gap:8px; margin:14px 0; font-size:0.8rem; color:var(--muted);">
                             <input type="checkbox" id="qAgree" required style="margin-top:3px; accent-color:var(--accent);">
-                            <label for="qAgree">Согласен с <a href="#" style="color:#a5b4fc;" onclick="openModal('privacyModal')">Политикой конфиденциальности</a> и <a href="#" style="color:#a5b4fc;" onclick="openModal('agreementModal')">Соглашением</a></label>
+                            <label for="qAgree" style="margin:0;">Согласен с <a href="#" style="color:#a5b4fc;" onclick="openModal('privacyModal')">Политикой</a> и <a href="#" style="color:#a5b4fc;" onclick="openModal('agreementModal')">Соглашением</a></label>
                         </div>
-                        <button type="submit" id="submitBtn" class="btn" style="width:100%; padding:15px;">
+                        <button type="submit" id="submitBtn" class="btn" style="width:100%; padding:13px;">
                             <i class="fa-solid fa-paper-plane"></i> Отправить заявку
                         </button>
                     </form>
@@ -1075,11 +1107,11 @@
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
-                <div class="logo" style="margin-bottom:12px;">
+                <div class="logo" style="margin-bottom:10px;">
                     <div class="logo-icon">WC</div>
                     <div>WebCraft <span>Studio</span></div>
                 </div>
-                <p style="color:var(--muted); font-size:0.9rem;">Веб-студия полного цикла. Делаем сайты любой сложности по СНГ без предоплаты. 2026 год.</p>
+                <p style="color:var(--muted); font-size:0.84rem;">Веб-студия полного цикла. Сайты любой сложности по СНГ без предоплаты. 2026.</p>
             </div>
             <div class="footer-col">
                 <h4>Навигация</h4>
@@ -1159,16 +1191,12 @@
 
             if (isTabletUA || (width >= 768 && width <= 1024)) {
                 document.body.classList.add('device-tablet');
-                return 'tablet';
             } else if (isMobileUA || width < 768) {
                 document.body.classList.add('device-mobile');
-                return 'mobile';
             } else {
                 document.body.classList.add('device-pc');
-                return 'pc';
             }
         }
-
         detectDevice();
         window.addEventListener('resize', detectDevice);
 
@@ -1242,7 +1270,7 @@
         /* Анимации */
         function triggerReveal() {
             document.querySelectorAll('.page.active .reveal').forEach(el => {
-                if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+                if (el.getBoundingClientRect().top < window.innerHeight - 50) {
                     el.classList.add('visible');
                 }
             });
@@ -1270,31 +1298,6 @@
             });
         }
 
-        /* 3D-наклон только для ПК */
-        if (window.innerWidth > 1024) {
-            document.querySelectorAll('.card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const r = card.getBoundingClientRect();
-                    const x = e.clientX - r.left;
-                    const y = e.clientY - r.top;
-                    const rx = ((y / r.height) - 0.5) * -10;
-                    const ry = ((x / r.width) - 0.5) * 10;
-                    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = '';
-                });
-            });
-        }
-
-        /* Параллакс */
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            document.querySelectorAll('.orb').forEach((orb, i) => {
-                orb.style.transform = `translateY(${scrolled * (i === 0 ? 0.08 : -0.08)}px)`;
-            });
-        });
-
         /* Canvas частицы */
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
@@ -1303,13 +1306,13 @@
         window.addEventListener('resize', resize);
         resize();
 
-        const particleCount = document.body.classList.contains('device-mobile') ? 30 : 70;
+        const particleCount = document.body.classList.contains('device-mobile') ? 24 : 60;
         for (let i = 0; i < particleCount; i++) {
             particles.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.65,
-                vy: (Math.random() - 0.5) * 0.65,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: (Math.random() - 0.5) * 0.6,
                 r: Math.random() * 2 + 1
             });
         }
@@ -1327,12 +1330,12 @@
                 for (let j = i + 1; j < particles.length; j++) {
                     const p2 = particles[j];
                     const d = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (d < 130) {
+                    if (d < 120) {
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(99, 102, 241, ${1 - d / 130})`;
-                        ctx.lineWidth = 0.6;
+                        ctx.strokeStyle = `rgba(99, 102, 241, ${1 - d / 120})`;
+                        ctx.lineWidth = 0.5;
                         ctx.stroke();
                     }
                 }
